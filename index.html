@@ -25,7 +25,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
 }
 .swatch img{width:100%;height:100%;object-fit:cover}
 .paintinfo{flex:1;min-width:0}
-.paintname{font-size:13px;font-weight:800;overflow-wrap:anywhere;line-height:1.3}.meta{font-size:10px;color:var(--muted);margin-top:3px}.typebadge{display:inline-block;margin-top:4px;background:#f0f2ef;border-radius:5px;padding:3px 6px;font-size:9px;color:#536057}
+.paintname{font-size:13px;font-weight:800;overflow-wrap:anywhere;line-height:1.3}.meta{font-size:10px;color:var(--muted);margin-top:3px}.cmyk-meta{font-size:9px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}.typebadge{display:inline-block;margin-top:4px;background:#f0f2ef;border-radius:5px;padding:3px 6px;font-size:9px;color:#536057}
 .inventory{text-align:right;white-space:nowrap;min-width:auto;padding-top:2px}
 .inventory strong{display:block;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
 .inventory small{display:none}
@@ -39,6 +39,16 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
 .paintfoot{display:none!important}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:10px}h2{font-size:16px;margin:2px 0 12px}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input:not([type=range]):not([type=color]),.field select{width:100%;border:1px solid #d9dfd9;border-radius:10px;padding:11px;background:#fff;color:var(--ink);min-height:43px;outline:none;font-size:13px}.field input:focus,.field select:focus{border-color:var(--green)}
 .colorline{display:flex;gap:9px;align-items:center}.colorline input[type=color]{width:52px;height:44px;padding:3px;border:1px solid var(--line);border-radius:9px;background:white}
+.cmyk-editor{padding:11px;border:1px solid var(--line);border-radius:10px;background:#fafcf9}
+.cmyk-editor-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cmyk-preview-box{width:46px;height:46px;flex:none;border:1px solid #0002;border-radius:9px;background:#808080}
+.cmyk-hex-wrap{flex:1;min-width:0}
+.cmyk-hex-wrap span{display:block;font-size:10px;color:var(--muted);margin-bottom:3px;font-weight:700}
+.cmyk-hex-wrap input{min-height:36px!important;padding:6px 9px!important;font-size:12px!important;font-variant-numeric:tabular-nums}
+.cmyk-sliders{display:grid;gap:6px}
+.cmyk-slider-row{display:grid;grid-template-columns:18px 1fr 48px;gap:8px;align-items:center;font-size:11px;font-weight:750}
+.cmyk-slider-row input[type=range]{width:100%;margin:0;accent-color:var(--green)}
+.cmyk-slider-row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .rangehead{display:flex;align-items:center;justify-content:space-between;font-weight:750}.rangehead strong{font-size:22px;font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--green);margin:10px 0 3px}.rangeends{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
 .countrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.stepper{display:flex;align-items:center;gap:11px}.stepper button{width:34px;height:34px;border:1px solid var(--line);background:white;border-radius:9px;font-size:19px}.stepper strong{min-width:25px;text-align:center;font-size:20px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
@@ -47,6 +57,30 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#202522;color:#fff;padding:10px 15px;border-radius:99px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}.toast.show{opacity:1}
 .modal{position:fixed;inset:0;background:#101512eF;display:flex;align-items:center;justify-content:center;padding:15px;z-index:30}.modal img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}.modal button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
 @media(min-width:620px){.app{padding:20px}.paintlist{grid-template-columns:1fr 1fr;gap:8px}.paint{padding:10px}.paintname{font-size:14px}}
+
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.bottom-nav{position:fixed;z-index:25;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+.bottom-nav button{border:0;background:transparent;color:#89918a;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;font-size:10px;font-weight:750}
+.bottom-nav button .nav-icon{font-size:20px;line-height:1.15}.bottom-nav button.active{color:var(--green)}
+.recipe-list{display:grid;gap:9px}.recipe-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}
+.recipe-card-head,.section-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.recipe-card h3{font-size:14px;margin:0 0 5px}.recipe-meta{font-size:10px;color:var(--muted);line-height:1.6}
+.recipe-color-swatch{width:34px;height:34px;flex:none;border:1px solid #0002;border-radius:8px}.recipe-title-wrap{display:flex;align-items:center;gap:9px;min-width:0}.recipe-title-text{min-width:0}
+.recipe-color-preview{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fafcf9}
+.recipe-color-box{width:52px;height:52px;flex:none;border:1px solid #0002;border-radius:9px;background:#808080}
+.recipe-color-values{flex:1;min-width:0}
+.recipe-hex-display{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.cmyk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cmyk-chip{background:#fff;border:1px solid var(--line);border-radius:7px;padding:4px 6px;text-align:center}
+.cmyk-chip span{display:block;font-size:9px;color:var(--muted);font-weight:700}
+.cmyk-chip strong{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+.recipe-ingredients{margin:10px 0 0;padding:9px 10px;background:#f6f8f5;border-radius:9px;font-size:11px;line-height:1.8}
+.recipe-ingredient-row{display:grid;grid-template-columns:minmax(0,1fr) 78px 62px 34px;gap:5px;align-items:center;margin:7px 0}
+.recipe-ingredient-row select,.recipe-ingredient-row input{min-width:0;width:100%;border:1px solid #d9dfd9;border-radius:8px;padding:9px 6px;background:#fff;font-size:11px}
+.recipe-ingredient-row button{height:35px;border:1px solid #e9caca;color:var(--danger);background:#fff;border-radius:8px}
+.field textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #d9dfd9;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1.6}
+.recipe-actions{display:flex;gap:7px;margin-top:10px}.recipe-actions .btn{flex:1}
+@media(min-width:620px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,780px);border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:14px 14px 0 0}}
 </style>
 </head>
 <body>
@@ -99,10 +133,21 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
     </div>
 
     <div class="field">
-      <label>色見本カラー</label>
-      <div class="colorline">
-        <input type="color" id="color" value="#808080">
-        <input id="hex" value="#808080" maxlength="7" aria-label="HEXカラーコード">
+      <label>色見本カラー（CMYK）</label>
+      <div class="cmyk-editor">
+        <div class="cmyk-editor-head">
+          <div class="cmyk-preview-box" id="formColorPreview"></div>
+          <div class="cmyk-hex-wrap">
+            <span>HEX近似値</span>
+            <input id="hex" value="#808080" maxlength="7" aria-label="HEXカラーコード">
+          </div>
+        </div>
+        <div class="cmyk-sliders">
+          <div class="cmyk-slider-row"><span>C</span><input type="range" id="fC" min="0" max="100" value="0"><output id="fCVal">0%</output></div>
+          <div class="cmyk-slider-row"><span>M</span><input type="range" id="fM" min="0" max="100" value="0"><output id="fMVal">0%</output></div>
+          <div class="cmyk-slider-row"><span>Y</span><input type="range" id="fY" min="0" max="100" value="0"><output id="fYVal">0%</output></div>
+          <div class="cmyk-slider-row"><span>K</span><input type="range" id="fK" min="0" max="100" value="50"><output id="fKVal">50%</output></div>
+        </div>
       </div>
     </div>
 
@@ -155,8 +200,22 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
     <div class="field"><label>色番号・品番</label><input id="dCode"></div>
 
     <div class="field">
-      <label>色見本カラー</label>
-      <div class="colorline"><input type="color" id="dColor"><input id="dHex" maxlength="7"></div>
+      <label>色見本カラー（CMYK）</label>
+      <div class="cmyk-editor">
+        <div class="cmyk-editor-head">
+          <div class="cmyk-preview-box" id="detailColorPreview"></div>
+          <div class="cmyk-hex-wrap">
+            <span>HEX近似値</span>
+            <input id="dHex" maxlength="7" aria-label="HEXカラーコード">
+          </div>
+        </div>
+        <div class="cmyk-sliders">
+          <div class="cmyk-slider-row"><span>C</span><input type="range" id="dC" min="0" max="100" value="0"><output id="dCVal">0%</output></div>
+          <div class="cmyk-slider-row"><span>M</span><input type="range" id="dM" min="0" max="100" value="0"><output id="dMVal">0%</output></div>
+          <div class="cmyk-slider-row"><span>Y</span><input type="range" id="dY" min="0" max="100" value="0"><output id="dYVal">0%</output></div>
+          <div class="cmyk-slider-row"><span>K</span><input type="range" id="dK" min="0" max="100" value="50"><output id="dKVal">50%</output></div>
+        </div>
+      </div>
     </div>
 
     <div class="field"><label>種類</label><select id="dType"></select></div>
@@ -186,6 +245,38 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
   </div>
 </section>
 
+<section id="recipePage" class="hidden">
+  <div class="panel">
+    <div class="section-heading"><h2>調合レシピ</h2><button class="btn primary" id="newRecipe">＋ レシピ登録</button></div>
+    <p class="note">塗料の組み合わせ・配合量・調合手順を記録できます。</p>
+    <div id="recipeList" class="recipe-list"></div>
+  </div>
+  <div id="recipeEditor" class="panel hidden">
+    <div class="actions" style="justify-content:space-between;align-items:center"><h2 id="recipeFormTitle">レシピを登録</h2><button class="btn" id="cancelRecipe">一覧へ戻る</button></div>
+    <div class="field"><label for="recipeName">レシピ名 *</label><input id="recipeName" maxlength="80" placeholder="例：オリジナル・ブルー"></div>
+    <div class="field"><label for="recipeTarget">用途・対象</label><input id="recipeTarget" maxlength="100" placeholder="例：機体外装、メカ内部色"></div>
+    <div class="field">
+      <label>調合後の色見本カラー（CMYK基準・自動推定）</label>
+      <div class="recipe-color-preview">
+        <div class="recipe-color-box" id="recipeColorSwatch" aria-label="調合後の推定色見本"></div>
+        <div class="recipe-color-values">
+          <div class="recipe-hex-display" id="recipeHexDisplay">#808080</div>
+          <div class="cmyk-grid">
+            <div class="cmyk-chip"><span>C</span><strong id="recipeC">0%</strong></div>
+            <div class="cmyk-chip"><span>M</span><strong id="recipeM">0%</strong></div>
+            <div class="cmyk-chip"><span>Y</span><strong id="recipeY">0%</strong></div>
+            <div class="cmyk-chip"><span>K</span><strong id="recipeK">50%</strong></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">各塗料の登録色と配合量からCMYK基準で自動推定します。実際の顔料の混色を完全再現するものではなく、調合の参考色として扱います。</p>
+    </div>
+    <div class="field"><div class="section-heading"><label style="margin:0">使用する塗料・配合量</label><button class="btn" type="button" id="addIngredient">＋ 塗料を追加</button></div><div id="ingredientRows"></div><p class="note">登録済みの塗料を選択し、配合比や使用量を入力できます。</p></div>
+    <div class="field"><label for="recipeMemo">調合手順・メモ</label><textarea id="recipeMemo" placeholder="調合の順番、希釈率、塗装時の注意点など"></textarea></div>
+    <div class="actions"><button class="btn primary" id="saveRecipe">レシピを保存</button></div>
+  </div>
+</section>
+<section id="settingsPage" class="hidden">
 <section class="panel" style="margin-top:12px">
   <h2>データのバックアップ</h2>
   <div class="actions">
@@ -193,12 +284,17 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
     <button class="btn" id="importBtn">バックアップを復元</button>
   </div>
   <input type="file" id="importFile" accept=".json,application/json" class="hidden">
-  <p class="note">データと写真はこのブラウザ内に自動保存されます。機種変更・ブラウザ変更・データ消去に備えて、写真を含むバックアップを定期的に書き出してください。復元すると現在のデータは置き換わります。</p>
+  <p class="note">塗料データ・写真・調合レシピをまとめて保存します。機種変更・ブラウザ変更・データ消去に備えて定期的に書き出してください。復元すると現在のデータは置き換わります。</p>
+</section>
 </section>
 
 <footer>PAINT STOCK MANAGER</footer>
 </div>
-
+<nav class="bottom-nav" aria-label="メインメニュー">
+<button type="button" data-tab="list" class="active"><span class="nav-icon">▣</span><span>塗料残量</span></button>
+<button type="button" data-tab="recipe"><span class="nav-icon">⚗</span><span>調合レシピ</span></button>
+<button type="button" data-tab="settings"><span class="nav-icon">⚙</span><span>設定</span></button>
+</nav>
 <div class="toast" id="toast"></div>
 <div class="modal hidden" id="photoModal">
   <button id="closeModal" aria-label="閉じる">×</button>
@@ -208,23 +304,26 @@ header{display:flex;align-items:center;justify-content:space-between;margin:2px 
 <script>
 (()=>{'use strict';
 const KEY='paint-stock-v2';
+const RECIPE_KEY='paint-stock-recipes-v1';
 const TYPES=['ラッカー','アクリル絵の具','アクリジョン','水性カラー','エナメル','スプレー','接着剤','デカール','その他'];
 const BRANDS=['GSIクレオス','タミヤ','ガイアノーツ','フィニッシャーズ','AK Interactive','バンダイ','その他'];
 
 const $=id=>document.getElementById(id);
-let paints=[],activeType='すべて',onlyLow=false,detailId=null,formPhotoData='',detailPhotoData='';
+let paints=[],recipes=[],activeType='すべて',onlyLow=false,detailId=null,formPhotoData='',detailPhotoData='',editingRecipeId=null;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(paints));}catch(e){toast('保存容量を超えました。写真サイズを小さくしてください。')}}
-function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');paints=Array.isArray(a)?a.filter(p=>p&&Number.isInteger(p.id)&&typeof p.name==='string'):[]}catch(e){paints=[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(paints));localStorage.setItem(RECIPE_KEY,JSON.stringify(recipes));}catch(e){toast('保存容量を超えました。写真サイズを小さくしてください。')}}
+function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');paints=Array.isArray(a)?a.filter(p=>p&&Number.isInteger(p.id)&&typeof p.name==='string'):[]}catch(e){paints=[]}
+try{const r=JSON.parse(localStorage.getItem(RECIPE_KEY)||'[]');recipes=Array.isArray(r)?r.filter(x=>x&&typeof x.name==='string'):[]}catch(e){recipes=[]}}
 function contrast(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#202522':'#fff'}
 function fillSelect(id,items){$(id).innerHTML=items.map(x=>`<option>${esc(x)}</option>`).join('')}
 
 function setPage(page){
-  ['list','form','detail'].forEach(p=>$(`${p}Page`).classList.toggle('hidden',p!==page));
-  if(page==='list')renderList();
+  ['list','form','detail','recipe','settings'].forEach(p=>{const el=$(`${p}Page`);if(el)el.classList.toggle('hidden',p!==page)});
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===page||(['form','detail'].includes(page)&&b.dataset.tab==='list')));
+  if(page==='list')renderList();if(page==='recipe')renderRecipes();
   window.scrollTo({top:0,behavior:'smooth'})
 }
 
@@ -248,7 +347,6 @@ function sortKeyBrand(p){
 }
 function safeStr(v){return String(v??'').trim();}
 function codeForSort(p){
-  // 空は最後に回す
   const c = safeStr(p.code);
   return c || '\uffff';
 }
@@ -272,7 +370,6 @@ function renderList(){
     [p.name,p.brand,p.code].join(' ').toLowerCase().includes(q)
   );
 
-  // 並べ替え：常時自動（検索・フィルター後も固定順）
   const sort=$('sort').value;
   if(sort==='low') arr.sort((a,b)=>a.remaining-b.remaining || fixedCompare(a,b));
   else if(sort==='new') arr.sort((a,b)=>b.id-a.id);
@@ -280,17 +377,19 @@ function renderList(){
 
   $('paintList').innerHTML = arr.length ? arr.map(p=>{
     const cls = (p.remaining<=20 ? 'low' : '');
+    const cm = hexToCmyk(p.color);
     const swatch = p.photo
       ? `<img src="${p.photo}" alt="">`
-      : `<span style="color:${contrast(p.color)}">${esc(p.code||'')}</span>`;
+      : `<span style="color:${contrast(normalizeColor(p.color))}">${esc(p.code||'')}</span>`;
 
     return `<article class="paint">
       <div class="painttop">
-        <div class="swatch" style="background:${p.color}">${swatch}</div>
+        <div class="swatch" style="background:${normalizeColor(p.color)}">${swatch}</div>
 
         <div class="paintinfo">
           <div class="paintname">${esc(p.name)}</div>
           <div class="meta">${esc(p.brand)}${p.code?' ／ '+esc(p.code):''}</div>
+          <div class="cmyk-meta">C:${Math.round(cm.c*100)}% M:${Math.round(cm.m*100)}% Y:${Math.round(cm.y*100)}% K:${Math.round(cm.k*100)}%</div>
           <span class="typebadge">${esc(p.type)}</span>
         </div>
 
@@ -319,12 +418,42 @@ function resetForm(){
   $('countValue').textContent='1';
   $('remaining').value=100;
   $('remainingValue').textContent='100％';
-  setColor('color','hex','#808080');
+  setCmykEditor('f','formColorPreview','hex','#808080');
   showPhoto('formPhotoPreview','formPhotoPlaceholder','')
 }
 
-function setColor(c,h,v){$(c).value=v;$(h).value=v}
-function readColor(c,h){const v=$(h).value.trim();return /^#[0-9a-fA-F]{6}$/.test(v)?v:$(c).value}
+function setCmykEditor(prefix,previewId,hexId,hex){
+  const norm=normalizeColor(hex);
+  const cm=hexToCmyk(norm);
+  const c=Math.round(cm.c*100),m=Math.round(cm.m*100),y=Math.round(cm.y*100),k=Math.round(cm.k*100);
+  $(prefix+'C').value=c;$(prefix+'CVal').textContent=c+'%';
+  $(prefix+'M').value=m;$(prefix+'MVal').textContent=m+'%';
+  $(prefix+'Y').value=y;$(prefix+'YVal').textContent=y+'%';
+  $(prefix+'K').value=k;$(prefix+'KVal').textContent=k+'%';
+  $(hexId).value=norm;
+  $(previewId).style.background=norm;
+}
+function readCmykEditor(prefix){
+  const c=Number($(prefix+'C').value)/100;
+  const m=Number($(prefix+'M').value)/100;
+  const y=Number($(prefix+'Y').value)/100;
+  const k=Number($(prefix+'K').value)/100;
+  return cmykToHex({c,m,y,k});
+}
+function wireCmykEditor(prefix,previewId,hexId){
+  const update=()=>{
+    ['C','M','Y','K'].forEach(ch=>{$(prefix+ch+'Val').textContent=$(prefix+ch).value+'%';});
+    const hex=readCmykEditor(prefix);
+    $(hexId).value=hex;
+    $(previewId).style.background=hex;
+  };
+  ['C','M','Y','K'].forEach(ch=>{$(prefix+ch).oninput=update;});
+  $(hexId).onchange=()=>{
+    const v=$(hexId).value.trim();
+    if(/^#[0-9a-fA-F]{6}$/.test(v)) setCmykEditor(prefix,previewId,hexId,v);
+    else $(hexId).value=readCmykEditor(prefix);
+  };
+}
 function showPhoto(imgId,placeholderId,data){$(imgId).src=data||'';$(imgId).classList.toggle('hidden',!data);$(placeholderId).classList.toggle('hidden',!!data)}
 
 function compressImage(file){
@@ -378,7 +507,7 @@ function openDetail(id){
   $('dCountValue').textContent=p.count;
   $('dRemaining').value=p.remaining;
   $('dRemainingValue').textContent=p.remaining+'％';
-  setColor('dColor','dHex',p.color);
+  setCmykEditor('d','detailColorPreview','dHex',p.color);
   showPhoto('detailPhoto','detailPhotoPlaceholder',detailPhotoData);
   setPage('detail')
 }
@@ -401,7 +530,7 @@ function clampInt(v, min, max, fallback){
 }
 function normalizeColor(v){
   const s = String(v || '').trim();
-  return /^#[0-9a-fA-F]{6}$/.test(s) ? s : '#808080';
+  return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : '#808080';
 }
 function normalizeString(v, maxLen){
   const s = String(v ?? '').trim();
@@ -436,7 +565,7 @@ function parseBackup(jsonText){
     const app = typeof obj.app === 'string' ? obj.app : BACKUP_APP;
     const schema = Number(obj.schema ?? obj.version ?? 1);
     const exportedAt = typeof obj.exportedAt === 'string' ? obj.exportedAt : null;
-    return { app, schema, exportedAt, paints, raw: obj };
+    return { app, schema, exportedAt, paints, recipes: Array.isArray(obj.recipes)?obj.recipes:[], raw: obj };
   }
   throw Error('Invalid backup');
 }
@@ -463,7 +592,8 @@ function exportData(){
     schema: BACKUP_SCHEMA,
     version: 2,
     exportedAt: new Date().toISOString(),
-    paints
+    paints,
+    recipes
   };
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const a=document.createElement('a'),url=URL.createObjectURL(blob);
@@ -482,6 +612,7 @@ function importData(file){
       if(!incoming.length) throw Error();
       if(!confirm('現在の在庫データをバックアップ内容に置き換えます。よろしいですか？'))return;
       paints=incoming;
+      recipes=Array.isArray(container.recipes)?container.recipes.filter(x=>x&&typeof x.name==='string').map(x=>({...x,id:Number.isInteger(x.id)?x.id:Date.now()+Math.floor(Math.random()*100000)})):[];
       persist();
       renderList();
       toast('バックアップを復元しました')
@@ -492,6 +623,99 @@ function importData(file){
   r.readAsText(file)
 }
 
+// ===== CMYK-based recipe color calculation =============================
+function hexToCmyk(hex){
+  const n=normalizeColor(hex);
+  const r=parseInt(n.slice(1,3),16)/255;
+  const g=parseInt(n.slice(3,5),16)/255;
+  const b=parseInt(n.slice(5,7),16)/255;
+  const k=1-Math.max(r,g,b);
+  if(k>=1)return {c:0,m:0,y:0,k:1};
+  return {c:(1-r-k)/(1-k),m:(1-g-k)/(1-k),y:(1-b-k)/(1-k),k};
+}
+function cmykToHex({c,m,y,k}){
+  const r=Math.round(255*(1-c)*(1-k));
+  const g=Math.round(255*(1-m)*(1-k));
+  const b=Math.round(255*(1-y)*(1-k));
+  return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function parseAmount(val){
+  const m=String(val??'').match(/[\d.]+/);
+  const n=m?parseFloat(m[0]):NaN;
+  return Number.isFinite(n)&&n>0?n:0;
+}
+function calculateRecipeColor(ingredients){
+  const valid=(ingredients||[]).map(i=>{
+    const p=paints.find(x=>String(x.id)===String(i.paintId));
+    return p?{paint:p,amount:parseAmount(i.amount)}:null;
+  }).filter(Boolean);
+  if(!valid.length)return {hex:'#808080',c:0,m:0,y:0,k:50};
+  const hasPositive=valid.some(v=>v.amount>0);
+  let total=0,sumC=0,sumM=0,sumY=0,sumK=0;
+  valid.forEach(v=>{
+    const w=hasPositive?v.amount:1;
+    if(w<=0)return;
+    const cm=hexToCmyk(v.paint.color);
+    sumC+=cm.c*w;sumM+=cm.m*w;sumY+=cm.y*w;sumK+=cm.k*w;total+=w;
+  });
+  if(total<=0)return {hex:'#808080',c:0,m:0,y:0,k:50};
+  const avg={c:sumC/total,m:sumM/total,y:sumY/total,k:sumK/total};
+  return {hex:cmykToHex(avg),c:Math.round(avg.c*100),m:Math.round(avg.m*100),y:Math.round(avg.y*100),k:Math.round(avg.k*100)};
+}
+function getEditorIngredients(){
+  return [...$('ingredientRows').querySelectorAll('.recipe-ingredient-row')].map(row=>({
+    paintId:row.querySelector('.ingredient-paint').value,
+    amount:row.querySelector('.ingredient-amount').value.trim(),
+    unit:row.querySelector('.ingredient-unit').value.trim()
+  }));
+}
+function updateRecipeColorPreview(){
+  const res=calculateRecipeColor(getEditorIngredients());
+  $('recipeColorSwatch').style.background=res.hex;
+  $('recipeHexDisplay').textContent=res.hex;
+  $('recipeC').textContent=res.c+'%';
+  $('recipeM').textContent=res.m+'%';
+  $('recipeY').textContent=res.y+'%';
+  $('recipeK').textContent=res.k+'%';
+}
+// =======================================================================
+
+function ingredientRow(item={}){
+ const row=document.createElement('div');row.className='recipe-ingredient-row';
+ const opts=['<option value="">塗料を選択</option>',...paints.map(p=>`<option value="${p.id}">${esc(p.name)}${p.code?' / '+esc(p.code):''}</option>`)].join('');
+ row.innerHTML=`<select class="ingredient-paint" aria-label="使用塗料">${opts}</select><input class="ingredient-amount" value="${esc(item.amount||'')}" placeholder="配合量"><input class="ingredient-unit" value="${esc(item.unit||'')}" placeholder="単位"><button type="button" aria-label="削除">×</button>`;
+ const sel=row.querySelector('.ingredient-paint');
+ const amt=row.querySelector('.ingredient-amount');
+ sel.value=item.paintId||'';
+ sel.onchange=updateRecipeColorPreview;
+ amt.oninput=updateRecipeColorPreview;
+ row.querySelector('button').onclick=()=>{row.remove();updateRecipeColorPreview();};
+ $('ingredientRows').appendChild(row);
+}
+function resetRecipeEditor(){editingRecipeId=null;$('recipeFormTitle').textContent='レシピを登録';$('recipeName').value='';$('recipeTarget').value='';$('recipeMemo').value='';$('ingredientRows').innerHTML='';ingredientRow();updateRecipeColorPreview();}
+function openRecipeEditor(recipe){
+ resetRecipeEditor();
+ if(recipe){editingRecipeId=recipe.id;$('recipeFormTitle').textContent='レシピを編集';$('recipeName').value=recipe.name||'';$('recipeTarget').value=recipe.target||'';$('recipeMemo').value=recipe.memo||'';$('ingredientRows').innerHTML='';(recipe.ingredients||[]).forEach(ingredientRow);if(!(recipe.ingredients||[]).length)ingredientRow();updateRecipeColorPreview();}
+ $('recipeEditor').classList.remove('hidden');$('recipeList').parentElement.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderRecipes(){
+ $('recipeEditor').classList.add('hidden');$('recipeList').parentElement.classList.remove('hidden');
+ $('recipeList').innerHTML=recipes.length?recipes.slice().sort((a,b)=>b.id-a.id).map(r=>{
+  const est=calculateRecipeColor(r.ingredients);
+  const items=(r.ingredients||[]).map(i=>{const p=paints.find(x=>String(x.id)===String(i.paintId));return `<div>・${esc(p?p.name:'未登録の塗料')}：${esc(i.amount||'—')} ${esc(i.unit||'')}</div>`}).join('');
+  return `<article class="recipe-card"><div class="recipe-card-head"><div class="recipe-title-wrap"><span class="recipe-color-swatch" style="background:${est.hex}" title="推定色 ${est.hex}"></span><div class="recipe-title-text"><h3>${esc(r.name)}</h3><div class="recipe-meta">${esc(r.target||'用途未設定')} ・ ${est.hex}<br>C:${est.c}% M:${est.m}% Y:${est.y}% K:${est.k}%</div></div></div><button class="btn edit-recipe" data-id="${r.id}">編集</button></div><div class="recipe-ingredients">${items||'使用塗料の登録なし'}</div>${r.memo?`<p class="note" style="white-space:pre-wrap;margin:9px 0 0">${esc(r.memo)}</p>`:''}<div class="recipe-actions"><button class="btn danger delete-recipe" data-id="${r.id}">削除</button></div></article>`;
+ }).join(''):'<div class="empty">調合レシピはまだありません。<br>「＋ レシピ登録」から追加できます。</div>';
+ $('recipeList').querySelectorAll('.edit-recipe').forEach(b=>b.onclick=()=>openRecipeEditor(recipes.find(r=>String(r.id)===b.dataset.id)));
+ $('recipeList').querySelectorAll('.delete-recipe').forEach(b=>b.onclick=()=>{if(confirm('この調合レシピを削除しますか？')){recipes=recipes.filter(r=>String(r.id)!==b.dataset.id);persist();renderRecipes();toast('レシピを削除しました')}});
+}
+function saveRecipe(){
+ const name=$('recipeName').value.trim();if(!name){toast('レシピ名を入力してください');return}
+ const ingredients=getEditorIngredients().filter(i=>i.paintId||i.amount);
+ const est=calculateRecipeColor(ingredients);
+ const data={id:editingRecipeId||Date.now(),name,target:$('recipeTarget').value.trim(),color:est.hex,ingredients,memo:$('recipeMemo').value.trim()};
+ if(editingRecipeId){const i=recipes.findIndex(r=>r.id===editingRecipeId);if(i>=0)recipes[i]=data;else recipes.unshift(data)}else recipes.unshift(data);
+ persist();$('recipeEditor').classList.add('hidden');$('recipeList').parentElement.classList.remove('hidden');renderRecipes();toast('調合レシピを保存しました');
+}
 fillSelect('type',TYPES);
 fillSelect('dType',TYPES);
 fillSelect('brand',BRANDS);
@@ -499,6 +723,11 @@ fillSelect('dBrand',BRANDS);
 
 load();
 renderList();
+document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.tab));
+$('newRecipe').onclick=()=>openRecipeEditor();
+$('addIngredient').onclick=()=>{ingredientRow();updateRecipeColorPreview();};
+$('cancelRecipe').onclick=()=>{ $('recipeEditor').classList.add('hidden');$('recipeList').parentElement.classList.remove('hidden');renderRecipes(); };
+$('saveRecipe').onclick=saveRecipe;
 
 $('newPaint').onclick=()=>{resetForm();setPage('form')};
 $('cancel').onclick=()=>setPage('list');
@@ -527,17 +756,8 @@ wireCount('dCount','dCountValue','dMinus','dPlus');
 $('remaining').oninput=()=>$('remainingValue').textContent=$('remaining').value+'％';
 $('dRemaining').oninput=()=>$('dRemainingValue').textContent=$('dRemaining').value+'％';
 
-$('color').oninput=()=>$('hex').value=$('color').value;
-$('hex').onchange=()=>{
-  if(/^#[0-9a-fA-F]{6}$/.test($('hex').value))$('color').value=$('hex').value;
-  else $('hex').value=$('color').value
-};
-
-$('dColor').oninput=()=>$('dHex').value=$('dColor').value;
-$('dHex').onchange=()=>{
-  if(/^#[0-9a-fA-F]{6}$/.test($('dHex').value))$('dColor').value=$('dHex').value;
-  else $('dHex').value=$('dColor').value
-};
+wireCmykEditor('f','formColorPreview','hex');
+wireCmykEditor('d','detailColorPreview','dHex');
 
 wirePhoto('formPhoto','form');
 wirePhoto('detailPhotoInput','detail');
@@ -556,7 +776,7 @@ $('save').onclick=()=>{
     type:$('type').value,
     count:Number($('count').value),
     remaining:Number($('remaining').value),
-    color:readColor('color','hex'),
+    color:readCmykEditor('f'),
     photo:formPhotoData
   });
   persist();
@@ -576,7 +796,7 @@ $('update').onclick=()=>{
     type:$('dType').value,
     count:Number($('dCount').value),
     remaining:Number($('dRemaining').value),
-    color:readColor('dColor','dHex'),
+    color:readCmykEditor('d'),
     photo:detailPhotoData
   });
   persist();
