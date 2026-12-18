@@ -76,6 +76,10 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .cmyk-chip{background:#fff;border:1px solid var(--line);border-radius:7px;padding:4px 6px;text-align:center}
 .cmyk-chip span{display:block;font-size:9px;color:var(--muted);font-weight:700}
 .cmyk-chip strong{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+.cmyk-chip-input{display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.cmyk-chip-input input{width:28px;border:0;background:transparent;padding:0;margin:0;text-align:right;font:inherit;font-weight:700;color:var(--ink);outline:none;-moz-appearance:textfield}
+.cmyk-chip-input input::-webkit-outer-spin-button,
+.cmyk-chip-input input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .recipe-ingredients{margin:10px 0 0;padding:9px 10px;background:#f6f8f5;border-radius:9px;font-size:11px;line-height:1.8}
 .recipe-ingredient-row{display:grid;grid-template-columns:minmax(0,1fr) 78px 62px 34px;gap:5px;align-items:center;margin:7px 0}
 .recipe-ingredient-row select,.recipe-ingredient-row input{min-width:0;width:100%;border:1px solid #d9dfd9;border-radius:8px;padding:9px 6px;background:#fff;font-size:11px}
@@ -306,14 +310,14 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
         <div class="recipe-color-values">
           <div class="recipe-hex-display" id="recipeHexDisplay">#808080</div>
           <div class="cmyk-grid">
-            <div class="cmyk-chip"><span>C</span><strong id="recipeC">0%</strong></div>
-            <div class="cmyk-chip"><span>M</span><strong id="recipeM">0%</strong></div>
-            <div class="cmyk-chip"><span>Y</span><strong id="recipeY">0%</strong></div>
-            <div class="cmyk-chip"><span>K</span><strong id="recipeK">50%</strong></div>
+            <label class="cmyk-chip"><span>C</span><div class="cmyk-chip-input"><input type="number" id="recipeC" min="0" max="100" value="0" aria-label="C">%</div></label>
+            <label class="cmyk-chip"><span>M</span><div class="cmyk-chip-input"><input type="number" id="recipeM" min="0" max="100" value="0" aria-label="M">%</div></label>
+            <label class="cmyk-chip"><span>Y</span><div class="cmyk-chip-input"><input type="number" id="recipeY" min="0" max="100" value="0" aria-label="Y">%</div></label>
+            <label class="cmyk-chip"><span>K</span><div class="cmyk-chip-input"><input type="number" id="recipeK" min="0" max="100" value="50" aria-label="K">%</div></label>
           </div>
         </div>
       </div>
-      <p class="note">各塗料の登録色と配合量からCMYK基準で自動推定します。色見本をクリックするとカラーピッカーで任意の色に変更できます。</p>
+      <p class="note">各塗料の登録色と配合量からCMYK基準で自動推定します。色見本をクリックするとカラーピッカーで任意の色に変更でき、CMYK数値の直接入力も可能です。</p>
     </div>
     <div class="field"><div class="section-heading"><label style="margin:0">使用する塗料・配合量</label><button class="btn" type="button" id="addIngredient">＋ 塗料を追加</button></div><div id="ingredientRows"></div><p class="note">登録済みの塗料を選択し、配合比や使用量を入力できます。</p></div>
     <div class="field"><label for="recipeMemo">調合手順・メモ</label><textarea id="recipeMemo" placeholder="調合の順番、希釈率、塗装時の注意点など"></textarea></div>
@@ -962,15 +966,17 @@ function getEditorIngredients(){
     unit:row.querySelector('.ingredient-unit').value.trim()
   }));
 }
-function applyRecipeColorDisplay(hex){
+function applyRecipeColorDisplay(hex, skipCmykInput=false){
   const norm=normalizeColor(hex);
   const cm=hexToCmyk(norm);
   $('recipeColorSwatch').style.background=norm;
   $('recipeHexDisplay').textContent=norm;
-  $('recipeC').textContent=Math.round(cm.c*100)+'%';
-  $('recipeM').textContent=Math.round(cm.m*100)+'%';
-  $('recipeY').textContent=Math.round(cm.y*100)+'%';
-  $('recipeK').textContent=Math.round(cm.k*100)+'%';
+  if(!skipCmykInput){
+    $('recipeC').value=Math.round(cm.c*100);
+    $('recipeM').value=Math.round(cm.m*100);
+    $('recipeY').value=Math.round(cm.y*100);
+    $('recipeK').value=Math.round(cm.k*100);
+  }
 }
 function updateRecipeColorPreview(forceAuto){
   if(forceAuto) editingRecipeCustomColor=null;
@@ -1018,8 +1024,7 @@ function renderRecipes(){
   const est=calculateRecipeColor(r.ingredients);
   const displayHex=r.customColor&&r.color?normalizeColor(r.color):est.hex;
   const cm=hexToCmyk(displayHex);
-  const items=(r.ingredients||[]).map(i=>{const p=paints.find(x=>String(x.id)===String(i.paintId));return `<div>・${esc(p?p.name:'未登録の塗料')}：${esc(i.amount||'—')} ${esc(i.unit||'')}</div>`}).join('');
-  return `<article class="recipe-card"><div class="recipe-card-head"><div class="recipe-title-wrap"><span class="recipe-color-swatch" style="background:${displayHex}" title="色見本 ${displayHex}"></span><div class="recipe-title-text"><h3>${esc(r.name)}</h3><div class="recipe-meta">${esc(r.target||'用途未設定')} ・ ${displayHex}<br>C:${Math.round(cm.c*100)}% M:${Math.round(cm.m*100)}% Y:${Math.round(cm.y*100)}% K:${Math.round(cm.k*100)}%</div></div></div><button class="btn edit-recipe" data-id="${r.id}">編集</button></div><div class="recipe-ingredients">${items||'使用塗料の登録なし'}</div>${r.memo?`<p class="note" style="white-space:pre-wrap;margin:9px 0 0">${esc(r.memo)}</p>`:''}<div class="recipe-actions"><button class="btn danger delete-recipe" data-id="${r.id}">削除</button></div></article>`;
+  return `<article class="recipe-card"><div class="recipe-card-head"><div class="recipe-title-wrap"><span class="recipe-color-swatch" style="background:${displayHex}" title="色見本 ${displayHex}"></span><div class="recipe-title-text"><h3>${esc(r.name)}</h3><div class="recipe-meta">${esc(r.target||'用途未設定')} ・ ${displayHex}<br>C:${Math.round(cm.c*100)}% M:${Math.round(cm.m*100)}% Y:${Math.round(cm.y*100)}% K:${Math.round(cm.k*100)}%</div></div></div><button class="btn edit-recipe" data-id="${r.id}">編集</button></div>${r.memo?`<p class="note" style="white-space:pre-wrap;margin:9px 0 0">${esc(r.memo)}</p>`:''}<div class="recipe-actions"><button class="btn danger delete-recipe" data-id="${r.id}">削除</button></div></article>`;
  }).join(''):'<div class="empty">調合レシピはまだありません。<br>「＋ レシピ登録」から追加できます。</div>';
  $('recipeList').querySelectorAll('.edit-recipe').forEach(b=>b.onclick=()=>openRecipeEditor(recipes.find(r=>String(r.id)===b.dataset.id)));
  $('recipeList').querySelectorAll('.delete-recipe').forEach(b=>b.onclick=()=>{if(confirm('この調合レシピを削除しますか？')){recipes=recipes.filter(r=>String(r.id)!==b.dataset.id);persist();renderRecipes();toast('レシピを削除しました')}});
@@ -1051,6 +1056,18 @@ $('recipeColorSwatch').onclick=()=>{
     applyRecipeColorDisplay(selectedHex);
   });
 };
+['recipeC','recipeM','recipeY','recipeK'].forEach(id=>{
+  $(id).addEventListener('input',()=>{
+    const clamp=v=>Math.max(0,Math.min(100,Number(v)||0));
+    const c=clamp($('recipeC').value)/100;
+    const m=clamp($('recipeM').value)/100;
+    const y=clamp($('recipeY').value)/100;
+    const k=clamp($('recipeK').value)/100;
+    const hex=cmykToHex({c,m,y,k});
+    editingRecipeCustomColor=hex;
+    applyRecipeColorDisplay(hex, true);
+  });
+});
 
 $('newPaint').onclick=()=>{resetForm();setPage('form')};
 $('cancel').onclick=()=>setPage('list');
